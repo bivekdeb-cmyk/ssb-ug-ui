@@ -5,7 +5,7 @@ of the SSX design system ([`@kishanscaler/ssx-ui`](https://www.npmjs.com/package
 sites keep using SSX's React components, and SSB UG adds its own themes and styling as CSS that loads
 after SSX's.
 
-- Live Storybook: https://bivekdeb-cmyk.github.io/ssb-ug-ui/ (opens on SSB · Dark · SSB UG; switch Theme for UG Light, System for plain SSX)
+- Live Storybook: https://bivekdeb-cmyk.github.io/ssb-ug-ui/ (SSB UG is in the Brand menu next to SST and SSB; it opens on SSB UG · Dark, switch Theme for UG Light)
 - Repository: https://github.com/bivekdeb-cmyk/ssb-ug-ui
 
 ## What it is, and what it isn't
