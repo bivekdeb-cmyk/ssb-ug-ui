@@ -18,10 +18,13 @@ after SSX's.
 
 ## Install
 
+It isn't on npm yet; install it from GitHub (the built `dist/` is committed, so nothing needs building):
+
 ```bash
-npm i ssb-ug-ui @kishanscaler/ssx-ui
+npm i github:bivekdeb-cmyk/ssb-ug-ui @kishanscaler/ssx-ui
 ```
 
+Once it is published to npm, that becomes `npm i ssb-ug-ui @kishanscaler/ssx-ui`.
 `@kishanscaler/ssx-ui` is a peer dependency (`^0.8.0`).
 
 ## Usage
@@ -42,25 +45,37 @@ Then switch it on at the page root:
 
 ### Next.js
 
-Import the three stylesheets in the root layout, in that order, and put the attributes on `<html>`:
+Next.js drops a remote `@import` from imported CSS, so don't import `ssb-ug-ui/fonts.css` there (the
+serif would silently never load). Load Source Serif 4 with `next/font` and point `--font-family-serif`
+at it, then import SSX's styles and `ug.css`, and put the attributes on `<html>`:
 
 ```tsx
 // app/layout.tsx
+import type { CSSProperties, ReactNode } from 'react';
+import { Source_Serif_4 } from 'next/font/google';
 import '@kishanscaler/ssx-ui/styles.css';
-import 'ssb-ug-ui/fonts.css';
 import 'ssb-ug-ui/ug.css';
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+const serif = Source_Serif_4({ subsets: ['latin'], axes: ['opsz'], variable: '--ug-serif' });
+
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-brand="ssb" data-theme="dark" data-system="ug">
+    <html
+      lang="en"
+      data-brand="ssb"
+      data-theme="dark" // or "light"
+      data-system="ug"
+      className={serif.variable}
+      style={{ '--font-family-serif': 'var(--ug-serif)' } as CSSProperties}
+    >
       <body>{children}</body>
     </html>
   );
 }
 ```
 
-If the site self-hosts fonts (for example with `next/font`), skip `ssb-ug-ui/fonts.css` and load
-Source Serif 4 yourself.
+Plus Jakarta Sans and JetBrains Mono come from SSX as they do on SSB pages; load them the same way
+the site already does.
 
 ### Storyblok-driven site
 
