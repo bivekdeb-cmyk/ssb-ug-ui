@@ -533,9 +533,10 @@
    reads --type-display-size, an h2.type-h1 keeps the h1 size), as on V4.
    Not in overlays or cards (dialogs, drawers, sheets, popovers, menus, tooltips, toasts, alerts, banners,
    empty states, the mega menu, and Card / MediaCard / ShowcaseCard / PersonCard ...), and not a
-   component's own title slot (dialog-title, card-title, toast-title ... are h2s or h3s in the sans). */
+   component's own title slot (dialog-title, card-title, toast-title ... are h2s or h3s in the sans), and
+   not Storybook's own docs headings (class sbdocs-*), which only exist in the Storybook. */
 [data-system='ug']
-  :is(h2, .type-display, [data-slot='section-header-title']):not(
+  :is(h2, .type-display, [data-slot='section-header-title']):not([class*='sbdocs']):not(
     [data-slot$='-title']:not([data-slot='section-header-title'])
   ):not(
     :is(
@@ -571,19 +572,33 @@
   letter-spacing: var(--ug-tracking-title);
 }
 
-/* The hero headline: every h1 and .type-hero, at the hero size (after the titles, so an h2.type-hero
-   takes the hero role). */
+/* The hero headline: every h1 and .type-hero take the hero face (after the titles, so an h2.type-hero
+   takes the hero role). The hero SIZE goes to .type-hero and to an h1 with no type class of its own; an h1
+   that already has a type-* class (a page title, say) keeps its size. */
 [data-system='ug']
-  :is(h1, .type-hero):not(
+  :is(h1, .type-hero):not([class*='sbdocs']):not(
     :is(dialog, [role='dialog'], [role='alertdialog'], [popover], [data-slot$='card']) *
   ) {
   font-family: var(--font-family-serif);
   font-variation-settings: var(--type-serif-variation);
   font-synthesis: none;
   font-weight: var(--ug-weight-hero);
+  letter-spacing: var(--type-hero-tracking);
+}
+[data-system='ug']
+  :is(h1:not([class*='type-']), .type-hero):not([class*='sbdocs']):not(
+    :is(dialog, [role='dialog'], [role='alertdialog'], [popover], [data-slot$='card']) *
+  ) {
   font-size: var(--type-hero-size);
   line-height: var(--type-hero-lh);
-  letter-spacing: var(--type-hero-tracking);
+}
+
+/* Role by value: text sized inline with a serif role's values (a type specimen, a one-off figure) is that
+   role, so it takes the face too. Its own inline size, leading, tracking and weight stay. */
+[data-system='ug'] :is([style*='--type-hero-size'], [style*='--type-display-size'], [style*='--type-billboard-']) {
+  font-family: var(--font-family-serif);
+  font-variation-settings: var(--type-serif-variation);
+  font-synthesis: none;
 }
 
 /* Big figures: StatCard values (in StatGroup, Breaker and PersonCard too), the Figure component's
