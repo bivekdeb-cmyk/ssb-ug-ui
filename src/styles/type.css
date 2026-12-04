@@ -1,0 +1,97 @@
+/* SSB UG: type by role.
+   V4 sets its serif (Source Serif 4) by role, not by class: the hero headline, every section title and
+   every big figure. SSX names those roles differently from component to component (a SectionHeader title
+   is h2.type-display or h2.type-h1, a StatCard value is p.type-h1 or p.type-billboard-sm, a MediaCard or
+   ShowcaseCard figure is p[data-slot=figure]), so these rules key on the role's tags and slots.
+   Everything else stays in the sans; h3 and below stay sans.
+   Unlayered on purpose: SSX's type utilities sit in a cascade layer, so these win without !important.
+   Nothing here applies without <html data-system="ug">. */
+
+[data-system='ug'] {
+  --ug-weight-hero: 400;
+  --ug-weight-title: 370;
+  --ug-weight-figure: 400;
+  --ug-tracking-title: -0.012em;
+  --ug-tracking-figure: -0.02em;
+  --ug-leading-figure: 1.05;
+}
+
+/* Section titles: every h2, every .type-display and SectionHeader's title (an h2, or an h3 on a
+   sub-section). The face, weight and tracking change; the size stays the element's own (.type-display
+   reads --type-display-size, an h2.type-h1 keeps the h1 size), as on V4.
+   Not in overlays or cards (dialogs, drawers, sheets, popovers, menus, tooltips, toasts, alerts, banners,
+   empty states, the mega menu, and Card / MediaCard / ShowcaseCard / PersonCard ...), and not a
+   component's own title slot (dialog-title, card-title, toast-title ... are h2s or h3s in the sans). */
+[data-system='ug']
+  :is(h2, .type-display, [data-slot='section-header-title']):not(
+    [data-slot$='-title']:not([data-slot='section-header-title'])
+  ):not(
+    :is(
+        dialog,
+        [role='dialog'],
+        [role='alertdialog'],
+        [role='menu'],
+        [role='tooltip'],
+        [popover],
+        [data-slot='dialog-content'],
+        [data-slot='side-drawer-content'],
+        [data-slot='bottom-sheet-content'],
+        [data-slot='bottom-sheet-pane'],
+        [data-slot='popover-content'],
+        [data-slot='hover-card-content'],
+        [data-slot='menu-content'],
+        [data-slot='tooltip-content'],
+        [data-slot='select-content'],
+        [data-slot='command-palette'],
+        [data-slot^='toast'],
+        [data-slot='alert'],
+        [data-slot='banner'],
+        [data-slot='empty-state'],
+        [data-slot='topnav-mega'],
+        [data-slot$='card']
+      )
+      *
+  ) {
+  font-family: var(--font-family-serif);
+  font-variation-settings: var(--type-serif-variation);
+  font-synthesis: none;
+  font-weight: var(--ug-weight-title);
+  letter-spacing: var(--ug-tracking-title);
+}
+
+/* The hero headline: every h1 and .type-hero, at the hero size (after the titles, so an h2.type-hero
+   takes the hero role). */
+[data-system='ug']
+  :is(h1, .type-hero):not(
+    :is(dialog, [role='dialog'], [role='alertdialog'], [popover], [data-slot$='card']) *
+  ) {
+  font-family: var(--font-family-serif);
+  font-variation-settings: var(--type-serif-variation);
+  font-synthesis: none;
+  font-weight: var(--ug-weight-hero);
+  font-size: var(--type-hero-size);
+  line-height: var(--type-hero-lh);
+  letter-spacing: var(--type-hero-tracking);
+}
+
+/* Big figures: StatCard values (in StatGroup, Breaker and PersonCard too), the Figure component's
+   number (MediaCard, ShowcaseCard), the billboard sizes, and a p.type-h1 used as a figure (V4's rule).
+   Serif at 400, tight leading and tracking; sizes stay the component's own, and tabular numerals
+   are left alone. Their units (figure-unit spans) inherit the face. Figures stay serif inside cards. */
+[data-system='ug']
+  :is(
+    [data-slot='stat-card-value'],
+    [data-slot='figure'],
+    .type-billboard-sm,
+    .type-billboard-md,
+    .type-billboard-lg,
+    .type-billboard-xl,
+    p.type-h1
+  ):not(:is(dialog, [role='dialog'], [role='alertdialog'], [popover]) *) {
+  font-family: var(--font-family-serif);
+  font-variation-settings: var(--type-serif-variation);
+  font-synthesis: none;
+  font-weight: var(--ug-weight-figure);
+  line-height: var(--ug-leading-figure);
+  letter-spacing: var(--ug-tracking-figure);
+}

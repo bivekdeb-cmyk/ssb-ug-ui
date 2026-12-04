@@ -1,0 +1,31 @@
+{
+  "name": "ssb-ug-ui",
+  "version": "0.1.0",
+  "description": "SSB UG: the Scaler School of Business UG themes (UG Dark, UG Light) as CSS on top of the SSX design system (@kishanscaler/ssx-ui).",
+  "type": "module",
+  "license": "UNLICENSED",
+  "files": [
+    "dist",
+    "tokens",
+    "README.md"
+  ],
+  "exports": {
+    "./ug.css": "./dist/ug.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./tokens/*": "./tokens/*",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "peerDependencies": {
+    "@kishanscaler/ssx-ui": "^0.8.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

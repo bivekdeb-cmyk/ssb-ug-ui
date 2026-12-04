@@ -1,0 +1,185 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "$description": "SSB UG colour primitives. forest.dark is UG Dark's ramp (the reviewed V4 page, exactly); forest.light is UG Light's, a warm, forest-leaning version of neutral.light in the same roles. Everything else (brand greens, status, accents, glass over photos, shadows) comes from the SSX primitives.",
+  "color": {
+    "$type": "color",
+    "forest": {
+      "dark": {
+        "1": {
+          "$value": "#08130D",
+          "$description": "the page: V4's ground, a green-black. Also text on an inverted block."
+        },
+        "2": {
+          "$value": "#0D1B13",
+          "$description": "a quietly differentiated region (V4's ticker strip), code blocks"
+        },
+        "3": {
+          "$value": "#0C2116",
+          "$description": "cards and panels: one step of the brand's forest green off the ground. V4 uses the same fill for menus and dialogs (see semantic surface.raised)."
+        },
+        "4": {
+          "$value": "#112C1E",
+          "$description": "a card being hovered, a box set inside a card, a chip (V4's card-in)"
+        },
+        "5": {
+          "$value": "#163626",
+          "$description": "a surface being pressed or selected; one step past hover"
+        },
+        "6": {
+          "$value": "#0A2416",
+          "$description": "the green band's ground (V4's forest sections)"
+        },
+        "7": {
+          "$value": "#0E3320",
+          "$description": "a card inside the green band"
+        },
+        "8": {
+          "$value": "#123B26",
+          "$description": "a card inside the green band, hovered"
+        },
+        "9": {
+          "$value": "#3D5546",
+          "$description": "disabled ink: deliberately faint (1.8:1 on its disabled fill, SSB dark's is 1.5:1)"
+        },
+        "10": {
+          "$value": "#98A196",
+          "$description": "the third ink: meta lines and notes (V4's ink 3), placeholders, strong control edges. 6.5:1 on cards."
+        },
+        "11": {
+          "$value": "#B3B8AC",
+          "$description": "the second ink: supporting text (V4's ink 2). 8.4:1 on the page."
+        },
+        "12": {
+          "$value": "#EDEAE0",
+          "$description": "the first ink: titles and body (V4's ink 1), a warm off-white rather than white, which reads glaring on the green. Also the solid fill of the main button and of anything selected."
+        },
+        "$description": "Forest's neutral ramp: the role of each step matches neutral.dark's step of the same number where it can (1 page, 2 subtle, 3 card, 4 hover, 5 pressed, 10-12 inks), so generate_semantic.py can swap neutral.dark for forest.dark and apply the short override list. Steps 6-8 are the green band's grounds; 9 is the disabled ink. Every step is green-black, never grey: grey on this ground reads as a stain, not a neutral.",
+        "bandActive": {
+          "$value": "#17442D",
+          "$description": "a surface pressed inside the green band; one step past 8"
+        },
+        "mint": {
+          "$value": "#76C496",
+          "$description": "the accent: eyebrows, links, the active tab, focus, the main button's hover. V4 softened SSB's bright mint to this (9.1:1 on the page, 8.1 on cards, 6.7 on band cards)."
+        },
+        "line": {
+          "$value": "#B4E4C621",
+          "$description": "hairlines and card edges: the ink leaned to the brand's green at 13%, so an edge reads as a lit rim of the green card, not a grey outline. Decorative, so exempt from 3:1 (as border.decorative is)."
+        },
+        "lineStrong": {
+          "$value": "#B4E4C647",
+          "$description": "the edge of a floating layer (menu, dialog, toast) at 28%: the floating layer shares the card fill, so its edge carries the separation"
+        },
+        "lineBand": {
+          "$value": "#B4E4C62B",
+          "$description": "card edges inside the green band, at 17%: a step firmer, because the band's cards sit closer to their ground"
+        },
+        "outline": {
+          "$value": "#EDEAE066",
+          "$description": "the edge of a control and of the secondary button: the first ink at 40%, as V4's 'Download brochure' outline. 3.3:1 on the page, 3.4 on cards, so it passes the 3:1 control rule."
+        },
+        "outlineHover": {
+          "$value": "#EDEAE0B3",
+          "$description": "that edge hovered: the first ink at 70% (V4's hover)"
+        },
+        "wash": {
+          "$value": "#EDEAE014",
+          "$description": "the fill of a secondary or tertiary button on hover: the first ink at 8% (V4's hover)"
+        },
+        "washActive": {
+          "$value": "#EDEAE01F",
+          "$description": "that fill pressed: 12%"
+        },
+        "inkOnImageSecondary": {
+          "$value": "#EDEAE0CC",
+          "$description": "secondary text over a photo: the first ink at 80% (V4)"
+        }
+      },
+      "light": {
+        "1": {
+          "$value": "#FBFAF6",
+          "$description": "the page and its cards: a warm white (V4's off-white ink, lightened), not blue-white. As in ssb-light, a card is the same as the page and separated by its border."
+        },
+        "2": {
+          "$value": "#F5F3EC",
+          "$description": "a quietly differentiated region; a hovered surface"
+        },
+        "3": {
+          "$value": "#EFEDE4",
+          "$description": "pressed / selected; the tray; sunken areas"
+        },
+        "4": {
+          "$value": "#E8E6DC",
+          "$description": "disabled fills; a raised surface pressed"
+        },
+        "5": {
+          "$value": "#E2E0D5",
+          "$description": "one step past 4 (kept for the ramp; not aliased today)"
+        },
+        "6": {
+          "$value": "#D9DDD3",
+          "$description": "hairlines and card edges, leaned to the forest green"
+        },
+        "7": {
+          "$value": "#C5CBC1",
+          "$description": "inert edges"
+        },
+        "8": {
+          "$value": "#9AA399",
+          "$description": "disabled ink, the secondary ink on an inverted block's light side"
+        },
+        "9": {
+          "$value": "#7A867D",
+          "$description": "opaque control edge (fields), 3:1 or more on the page"
+        },
+        "10": {
+          "$value": "#5E6A61",
+          "$description": "the third ink: meta lines and notes; placeholders; strong edges"
+        },
+        "11": {
+          "$value": "#47534B",
+          "$description": "the second ink: supporting text"
+        },
+        "12": {
+          "$value": "#08130D",
+          "$description": "the first ink: titles and body. It is V4's ground, so UG Light's text and UG Dark's page are the same forest-black."
+        },
+        "$description": "UG Light's neutral ramp, step for step in neutral.light's roles (1 page and cards … 12 the first ink), so the light semantic set is ssb-light with neutral.light swapped for forest.light plus a short override list.",
+        "outline": {
+          "$value": "#08130D8C",
+          "$description": "the secondary button's outline: the first ink at 55% (40% would fall under 3:1 on a light ground)"
+        },
+        "outlineHover": {
+          "$value": "#08130DCC",
+          "$description": "that outline hovered: 80%"
+        },
+        "wash": {
+          "$value": "#08130D0A",
+          "$description": "the secondary/tertiary hover fill: the ink at 4%"
+        },
+        "washActive": {
+          "$value": "#08130D14",
+          "$description": "pressed: 8%"
+        }
+      }
+    },
+    "glass": {
+      "page": {
+        "forest": {
+          "rest": {
+            "$value": "#163626C2",
+            "$description": "glass over a Forest page, at rest: forest.dark.5 at 76%, the same alpha as glass.page.dark.rest (beside it in the system's glass family, so the GLASS gate checks it)"
+          },
+          "hover": {
+            "$value": "#163626D6",
+            "$description": "glass hovered (84%)"
+          },
+          "active": {
+            "$value": "#163626EB",
+            "$description": "glass pressed (92%)"
+          }
+        }
+      }
+    }
+  }
+}

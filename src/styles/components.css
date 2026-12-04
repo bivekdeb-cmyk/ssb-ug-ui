@@ -1,0 +1,41 @@
+/* ── Component styling (both themes) ───────────────────────────────────────────────────────────────────
+   SSB UG styles SSX components from outside, with CSS that loads after SSX's: SSX's utilities sit in a Tailwind
+   cascade layer, so these unlayered rules win without !important. Every rule is scoped to data-system="ug", and
+   each leaves alone what the component styles its own way (focus, invalid, disabled, loading, button groups,
+   buttons over a photo, the icon well). */
+
+/* Bold inside running text (<strong>, <b>, e.g. Storyblok rich text) is the browser's 700: medium in UG, like every
+   other weight (no weight above 500). */
+[data-system='ug'] :is(strong, b) {
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Buttons: V4's label, 13px at the standard size (SSX's is 15px, which reads heavier), 14px on phones as V4.
+   Height, padding and weight stay SSX's. */
+[data-system='ug'] [data-slot='button']:is([data-size='md'], :not([data-size])) {
+  font-size: 0.8125rem;
+}
+@media (width < 672px) {
+  [data-system='ug'] [data-slot='button']:is([data-size='md'], :not([data-size])) {
+    font-size: 0.875rem;
+  }
+}
+
+/* Secondary button: V4's outline. SSX draws it in the label colour (border-current) with no hover fill; UG draws
+   action.secondary.edge (UG Dark: the off-white at 40%; UG Light: the ink at 55%), 70% / 80% hovered, with a faint
+   fill (action.secondary.fillHover). */
+[data-system='ug'] [data-slot='button'][data-variant='secondary']:not(:disabled, [data-loading], [aria-invalid='true'], :focus-visible, [data-slot='button-group'] *, [data-surface-ink] *, :has(> [data-slot='button-icon']):is(:hover, :active)) {
+  border-color: var(--action-secondary-edge, currentColor);
+}
+@media (hover: hover) {
+  [data-system='ug'] [data-slot='button'][data-variant='secondary']:not(:disabled, [data-loading], [aria-invalid='true'], :focus-visible, [data-slot='button-group'] *, [data-surface-ink] *, :has(> [data-slot='button-icon'])):hover {
+    border-color: var(--action-secondary-edge-hover, currentColor);
+    background-color: var(--action-secondary-fill-hover, var(--action-secondary-bg));
+  }
+}
+
+/* Eyebrows: V4 sets every kicker in the accent (UG Dark: mint; UG Light: SSB's deep brand green). SSX's card and
+   heading eyebrows are grey; over a photo and when disabled they keep SSX's colours. */
+[data-system='ug'] :is([data-slot='card-eyebrow'], [data-slot='heading'].type-eyebrow, [data-slot='section-header-eyebrow'], [data-slot='stat-card-eyebrow']):not([data-surface-ink] *, :disabled *, [aria-disabled='true'] *) {
+  color: var(--content-eyebrow, var(--content-secondary));
+}
